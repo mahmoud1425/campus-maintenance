@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Report a problem</h1>
+<form method="post">
+  <label>Title <input name="title" value="{{ form.get('title', '') }}"></label>
+  <label>Category
+    <select name="category">
+      {% for c in categories %}<option {% if form.get('category') == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Location <input name="location" value="{{ form.get('location', '') }}"></label>
+  <label>Description <textarea name="description" rows="4">{{ form.get('description', '') }}</textarea></label>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}

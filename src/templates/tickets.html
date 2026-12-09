@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tickets</h1>
+{% if not tickets %}<p>No tickets yet.</p>{% else %}
+<table>
+  <tr><th>#</th><th>Title</th><th>Category</th><th>Location</th><th>Status</th><th>Technician</th></tr>
+  {% for t in tickets %}
+  <tr>
+    <td>{{ t.id }}</td>
+    <td><a href="{{ url_for('ticket_detail', ticket_id=t.id) }}">{{ t.title }}</a></td>
+    <td>{{ t.category }}</td><td>{{ t.location }}</td>
+    <td><span class="badge">{{ t.status }}</span></td>
+    <td>{{ t.technician_name or "-" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
